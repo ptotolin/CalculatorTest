@@ -66,6 +66,12 @@ sysinfo.txt
 # Mono auto generated files
 mono_crash.*
 
+# Rider
+.idea/
+
+# DS_Store
+.DS_Store
+
 # Builds
 *.apk
 *.aab

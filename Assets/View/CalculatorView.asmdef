@@ -1,0 +1,16 @@
+{
+    "name": "CalculatorView",
+    "rootNamespace": "",
+    "references": [
+        "GUID:d7e1af503de374db7852746160f5bdea"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
