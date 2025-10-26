@@ -1,30 +1,51 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using Utils.Math;
 
 public class CalculatorPresenter : IDisposable
 {
+    private const string SaveKey = "calculatorSaveKey";
+    
     private readonly ICalculatorViewFactory viewFactory;
     private readonly IDialogFactory dialogFactory;
+    private readonly ISaver<CalculatorData> calculatorSaver;
     private readonly Calculator calculator;
 
     private ICalculatorView view;
+    private CalculatorData data;
 
-    public CalculatorPresenter(ICalculatorViewFactory viewFactory, IDialogFactory dialogFactory)
+    public CalculatorPresenter(
+        ICalculatorViewFactory viewFactory, 
+        IDialogFactory dialogFactory, 
+        ISaver<CalculatorData> calculatorSaver)
     {
         this.viewFactory = viewFactory;
         this.dialogFactory = dialogFactory;
+        this.calculatorSaver = calculatorSaver;
         this.calculator = new Calculator();
+
+        data = calculatorSaver.Load(SaveKey);
+        if (data == null) {
+            data = new CalculatorData();
+            data.ExpressionsHistory = new();
+            calculatorSaver.Save(SaveKey, data);
+        }
         
         view = viewFactory.CreateView();
+        view.Initialize(data.LastExpression, data.ExpressionsHistory);
         SubscribeToViewEvents();
     }
     
     public void Dispose()
     {
+        data.LastExpression = view.CurrentExpression;
+        data.ExpressionsHistory = view.ExpressionHistory.ToList();
+        calculatorSaver.Save(SaveKey, data);
+        
         UnSubscribeFromEvents();
         
-        viewFactory.DestroyView(view);
+        //viewFactory.DestroyView(view);
         view = null;
     }
 

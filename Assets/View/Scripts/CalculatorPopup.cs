@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 public class CalculatorPopup : MonoBehaviour, ICalculatorView
 {
@@ -10,8 +12,14 @@ public class CalculatorPopup : MonoBehaviour, ICalculatorView
     [SerializeField] private TMP_InputField inputField;
     [SerializeField] private Transform content;
 
+    private List<string> expessionHistory = new();
+    
     public event Action<string> EventCalculateRequested;
     public event Action<string> EventInputChanged;
+
+    public IReadOnlyList<string> ExpressionHistory => expessionHistory;
+    
+    public string CurrentExpression { get; private set; }
 
     private void OnEnable()
     {
@@ -32,22 +40,31 @@ public class CalculatorPopup : MonoBehaviour, ICalculatorView
         if (inputField != null)
             inputField.onValueChanged.RemoveListener(OnInputFieldValueChanged);
     }
-    
-    private void OnInputFieldValueChanged(string value)
+
+    public void Initialize(string expression, List<string> expressionsHistory)
     {
-        EventInputChanged?.Invoke(value);
+        inputField.text = expression;
+        foreach (var expressionString in expressionsHistory) {
+            var textObject = Instantiate(expressionPrefab, content);
+            textObject.text = expressionString;
+        }
+        
+        CurrentExpression = expression;
+        expessionHistory = expressionsHistory;
     }
 
     public void DisplayResult(string expression, int result)
     {
         var textObject = Instantiate(expressionPrefab, content);
         textObject.text = expression.Replace(" ", "") + "=" + result;
+        expessionHistory.Add(textObject.text);
     }
 
     public void DisplayError(string expression, string error)
     {
         var textObject = Instantiate(expressionPrefab, content);
         textObject.text = expression.Replace(" ", "") + "= ERROR";
+        expessionHistory.Add(textObject.text);
     }
 
     public void SetCalculateButtonEnabled(bool enabled)
@@ -67,75 +84,10 @@ public class CalculatorPopup : MonoBehaviour, ICalculatorView
     {
         return inputField?.text ?? "";
     }
+    
+    private void OnInputFieldValueChanged(string value)
+    {
+        CurrentExpression = value;
+        EventInputChanged?.Invoke(value);
+    }
 }
-
-/*
-    [SerializeField] private Button resultButton;
-    [SerializeField] private TextMeshProUGUI expressionPrefab;
-   [SerializeField] private TMP_InputField inputField;
-   [SerializeField] private Transform content;
- 
-    private Calculator calculator;
-
-   private void OnEnable()
-   {
-       if (resultButton != null) {
-           resultButton.onClick.AddListener(OnResultClick);
-       }
-
-       if (inputField != null) {
-           inputField.onValueChanged.AddListener(OnInputFieldValueChanged);
-       }
-   }
-
-   private void OnDisable()
-   {
-       if (resultButton != null) {
-           resultButton.onClick.RemoveListener(OnResultClick);
-
-           if (inputField != null) {
-               inputField.onValueChanged.RemoveListener(OnInputFieldValueChanged);
-           }
-       }
-   }
-
-   private void OnInputFieldValueChanged(string text)
-   {
-       resultButton.interactable = !string.IsNullOrEmpty(text.Trim());
-   }
-
-   private void OnResultClick()
-   {
-       var expression = RetrieveInputString();
-       var textObject = Instantiate(expressionPrefab, content);
-       if (PerformCalculation(expression, out var result)) {
-           textObject.text = expression.Replace(" ", "") + "=" + result;
-       }
-       else {
-           textObject.text = expression.Replace(" ", "") + "=" + "ERROR";
-       }
-   }
-
-   private string RetrieveInputString()
-   {
-       if (inputField != null) {
-           return inputField.text;
-       }
-
-       return "";
-   }
-
-   private bool PerformCalculation(string expression, out int result)
-   {
-       calculator = new Calculator();
-       if (calculator.TryEvaluate(expression, out result, out var errorDescription)) {
-           Debug.Log($"Calculated successfully! Result is: {result}");
-           return true;
-
-       }
-
-       result = -1;
-       Debug.LogWarning($"Something went wrong. Error: {errorDescription}");
-       return false;
-   }
- */

@@ -17,8 +17,9 @@ public class CalculatorMVPInitializer : MonoBehaviour
     {
         var viewFactory = new CalculatorViewFactory(calculatorViewPrefab, uiCanvas.transform);
         var dialogFactory = new DialogFactory(dialogPrefab, uiCanvas.transform);
+        var saver = new PrefsSaver<CalculatorData>();
         
-        presenter = new CalculatorPresenter(viewFactory, dialogFactory);
+        presenter = new CalculatorPresenter(viewFactory, dialogFactory, saver);
     }
 
     private void OnDestroy()

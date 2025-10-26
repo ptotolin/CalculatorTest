@@ -152,6 +152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   calculatorViewPrefab: {fileID: 2083844172013830519, guid: d4fe809c8a7a9487b9d0d16af5950ba7, type: 3}
+  dialogPrefab: {fileID: 2116626660581175890, guid: 265e81100f0a247118bb37465d14c4d3, type: 3}
   uiCanvas: {fileID: 474147268}
 --- !u!4 &335469448
 Transform:
