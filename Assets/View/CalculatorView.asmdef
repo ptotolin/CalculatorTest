@@ -2,7 +2,9 @@
     "name": "CalculatorView",
     "rootNamespace": "",
     "references": [
-        "GUID:d7e1af503de374db7852746160f5bdea"
+        "GUID:d7e1af503de374db7852746160f5bdea",
+        "GUID:6055be8ebefd69e48b49212b09b47b2f",
+        "GUID:6546d7765b4165b40850b3667f981c26"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

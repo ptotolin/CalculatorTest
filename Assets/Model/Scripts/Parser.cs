@@ -13,11 +13,12 @@ namespace Utils.Math
         public Parser(string text)
         {
             tokenizer = new Tokenizer(text);
-            current = tokenizer.Next();
         }
 
         public Expr<int> DoParse()
         {
+            current = tokenizer.Next();
+            
             var node = ParseNumber();
 
             while (current is PlusToken)
